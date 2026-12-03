@@ -10,6 +10,11 @@ app/
     health.py      ヘルスチェックのエンドポイント
   data/
     faqs.json      起動時に読み込むサンプルデータ
+mcp_server/
+  ticket_server.py チケット参照の MCP サーバー（アプリ本体とは別のプログラム）
+  tickets.json     チケットのデータ
+scripts/
+  sync_skills.py   Skill を .claude/skills から .agents/skills へコピーする
 tests/
   conftest.py      テスト共通の準備（データを元に戻す、クライアントを作る）
   test_faqs.py     FAQ のエンドポイントのテスト

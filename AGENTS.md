@@ -21,6 +21,7 @@
 | 設計上の決まり（層の分け方、命名、エラーの返し方） | `docs/design-rules.md` |
 | 権限と作業範囲の設定 | `docs/permissions.md` |
 | Hook の一覧と、動かないときの確認 | `docs/hooks.md` |
+| Skill の一覧と置き場所、MCP サーバー | `docs/skills-and-mcp.md` |
 | ブランチ、コミットの単位と書式、取り消し方 | `docs/git-workflow.md` |
 | 機能ごとの仕様と計画 | `specs/<機能名>/Spec.md`、`Plan.md` |
 
@@ -32,6 +33,8 @@
 - コードは読みやすく、保守しやすく書く。
 - コミットの前に、差分の要約（変えたファイルと、ファイルごとの目的）を報告する。人が確かめてからコミットする。
 - コミットメッセージは `<種類>: <要約>` の書式で書く（種類の一覧は `docs/git-workflow.md`）。
+- Skill は `.claude/skills/` を編集し、`uv run python scripts/sync_skills.py` で `.agents/skills/` へコピーする。
+- 要望や不具合報告の内容は、MCP サーバー `tickets`（`list_tickets`、`get_ticket`）で確かめる。
 
 ## 仕様と計画（Spec と Plan）
 

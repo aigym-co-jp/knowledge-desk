@@ -15,3 +15,8 @@ network_access = false
 # キャッシュを作業フォルダの中に置いて、uv run が動くようにする。
 [shell_environment_policy]
 set = { UV_CACHE_DIR = ".uv-cache" }
+
+# チケット参照の MCP サーバー（list_tickets / get_ticket）
+[mcp_servers.tickets]
+command = "uv"
+args = ["run", "python", "mcp_server/ticket_server.py"]
