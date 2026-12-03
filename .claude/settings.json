@@ -5,6 +5,7 @@
   },
   "permissions": {
     "allow": [
+      "Bash(bash scripts/verify.sh)",
       "Bash(uv run pytest *)",
       "Bash(uv run ruff check *)",
       "Bash(uv run ruff format *)",
@@ -45,6 +46,17 @@
             "type": "command",
             "command": "uv run --project \"$CLAUDE_PROJECT_DIR\" python \"$CLAUDE_PROJECT_DIR/.claude/hooks/format_after_edit.py\"",
             "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --project \"$CLAUDE_PROJECT_DIR\" python \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify_before_stop.py\"",
+            "timeout": 300
           }
         ]
       }

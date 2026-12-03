@@ -14,12 +14,14 @@ mcp_server/
   ticket_server.py チケット参照の MCP サーバー（アプリ本体とは別のプログラム）
   tickets.json     チケットのデータ
 scripts/
+  verify.sh        検証をまとめて実行する（テスト、リント、整形の確認、型チェック）
   sync_skills.py   Skill を .claude/skills から .agents/skills へコピーする
 tests/
   conftest.py      テスト共通の準備（データを元に戻す、クライアントを作る）
   test_faqs.py     FAQ のエンドポイントのテスト
   test_publish.py  公開・非公開の切り替えのテスト
   test_health.py   ヘルスチェックのテスト
+  test_update.py   FAQ の更新のテスト
 ```
 
 ## データの持ち方

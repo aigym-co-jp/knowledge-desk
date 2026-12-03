@@ -7,7 +7,8 @@
 ## よく使うコマンド
 
 - 準備: `uv sync`
-- テスト: `uv run pytest`
+- 検証（テスト、リント、整形の確認、型チェック）: `bash scripts/verify.sh`
+- テストだけ: `uv run pytest`
 - 起動: `uv run fastapi dev`
 
 ## 文書の場所
@@ -20,6 +21,7 @@
 | テストの書き方と実行のしかた | `docs/testing.md` |
 | 設計上の決まり（層の分け方、命名、エラーの返し方） | `docs/design-rules.md` |
 | 権限と作業範囲の設定 | `docs/permissions.md` |
+| 検証の中身、完了の条件、繰り返しの上限 | `docs/verification.md` |
 | Hook の一覧と、動かないときの確認 | `docs/hooks.md` |
 | Skill の一覧と置き場所、MCP サーバー | `docs/skills-and-mcp.md` |
 | ブランチ、コミットの単位と書式、取り消し方 | `docs/git-workflow.md` |
@@ -35,6 +37,12 @@
 - コミットメッセージは `<種類>: <要約>` の書式で書く（種類の一覧は `docs/git-workflow.md`）。
 - Skill は `.claude/skills/` を編集し、`uv run python scripts/sync_skills.py` で `.agents/skills/` へコピーする。
 - 要望や不具合報告の内容は、MCP サーバー `tickets`（`list_tickets`、`get_ticket`）で確かめる。
+
+## 完了の条件
+
+- コードを変えたら、`bash scripts/verify.sh` が最後まで通るまで直す。通ったことを確かめてから、完了を報告する。
+- 通すためにテストの期待値を書き換えない。テストのほうが誤りだと考えたら、変えずに止まり、理由を報告する。
+- 同じ失敗が、直しても2回続いたら、作業を止めて、試したことと分かったことを報告する。
 
 ## 仕様と計画（Spec と Plan）
 

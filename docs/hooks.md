@@ -8,6 +8,7 @@
 |---|---|---|---|
 | PreToolUse | Bash | `.claude/hooks/block_dangerous_commands.py` | `rm -rf`、`git push --force`、`git reset --hard`、`git clean -f` を実行の前に止める |
 | PostToolUse | Edit、Write | `.claude/hooks/format_after_edit.py` | 編集された `.py` ファイルに `ruff format` をかける |
+| Stop | — | `.claude/hooks/verify_before_stop.py` | コードに未コミットの変更があれば `scripts/verify.sh` を実行し、失敗したら終わらせない（詳しくは `docs/verification.md`） |
 
 登録は `.claude/settings.json` の `hooks` にある。
 

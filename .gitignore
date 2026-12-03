@@ -15,6 +15,9 @@ secrets/
 .claude/settings.local.json
 CLAUDE.local.md
 
+# Hook が使う一時ファイル
+.claude/verify_stop_state.json
+
 # エディタ・OS
 .vscode/
 .idea/

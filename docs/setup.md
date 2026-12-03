@@ -17,6 +17,7 @@ uv sync
 
 | 目的 | コマンド |
 |---|---|
+| 検証をまとめて実行（下のテスト〜型チェック） | `bash scripts/verify.sh` |
 | 起動（開発用。自動で再読み込みする） | `uv run fastapi dev` |
 | テスト | `uv run pytest` |
 | テストを1つだけ | `uv run pytest tests/test_faqs.py::test_create_faq` |

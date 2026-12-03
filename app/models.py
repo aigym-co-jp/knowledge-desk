@@ -18,6 +18,14 @@ class Faq(FaqCreate):
     id: int
 
 
+class FaqUpdate(BaseModel):
+    """FAQ の内容を書き換えるときの入力。公開状態は含めない。"""
+
+    question: str
+    answer: str
+    category: str
+
+
 class FaqPublishUpdate(BaseModel):
     """公開・非公開を切り替えるときの入力。"""
 
