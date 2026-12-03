@@ -21,3 +21,4 @@
 | `harness-analysis.template.md` | 第16講 | `docs/harness-analysis/<名前>.md` にコピーして、公開ハーネスを5つの観点で表にまとめる |
 | `PRD.template.md` | 第18講 | `docs/prd/<機能名>.md` にコピーして、短い PRD を書く |
 | `ci.workflow.template.yml` | 第20講 | `.github/workflows/ci.yml` にコピーして、CI で `verify.sh` を実行する |
+| `failure-log.template.md` | 第25講 | `docs/failure-log.md` にコピーして、失敗を原因別に記録する |

@@ -48,7 +48,7 @@ gh pr checks --watch    # 今のブランチのプルリクエストの CI を�
 
 `.claude/hooks/verify_before_stop.py` を、Claude Code の Stop フックに登録している。
 
-- Claude が応答を終えようとしたとき、`app/`、`tests/`、`scripts/`、`mcp_server/` に未コミットの変更があれば、`verify.sh` を実行する。
+- Claude が応答を終えようとしたとき、`app/`、`tests/`、`scripts/`、`mcp_server/`、`.claude/skills/` に未コミットの変更があれば、`verify.sh` を実行する。
 - 失敗したら、出力の末尾を Claude に返し、作業を続けさせる。検証を飛ばして終わることができない。
 - 変更がないとき（質問に答えただけ、文書だけを直した、など）は、何もしない。
 

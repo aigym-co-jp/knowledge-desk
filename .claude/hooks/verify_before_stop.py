@@ -2,7 +2,7 @@
 
 Claude が応答を終えようとするたびに呼ばれる。
 
-- app/、tests/、scripts/、mcp_server/ に未コミットの変更がなければ、何もしない。
+- app/、tests/、scripts/、mcp_server/、.claude/skills/ に未コミットの変更がなければ、何もしない。
 - 変更があれば scripts/verify.sh を実行する。
   - 通れば、そのまま終わらせる。
   - 失敗したら、出力の末尾を標準エラーに書いて終了コード 2 で終わる。
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2])
-WATCHED = ["app", "tests", "scripts", "mcp_server"]
+WATCHED = ["app", "tests", "scripts", "mcp_server", ".claude/skills"]
 MAX_BLOCKS = int(os.environ.get("VERIFY_STOP_MAX", "3"))
 STATE_PATH = ROOT / ".claude" / "verify_stop_state.json"
 TAIL_LINES = 40
