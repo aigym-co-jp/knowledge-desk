@@ -16,6 +16,7 @@ ERROR_CODES = {
     405: "method_not_allowed",
 }
 DEFAULT_ERROR_CODE = "http_error"
+FAQ_NOT_FOUND_MESSAGE = "FAQ が見つかりません"
 VALIDATION_MESSAGE = "入力に不備があります"
 
 

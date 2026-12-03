@@ -8,12 +8,11 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Response
 
+from app.errors import FAQ_NOT_FOUND_MESSAGE
 from app.models import Category, Faq, FaqCreate, FaqPublishUpdate, FaqUpdate
 from app.services import faq_service
 
 router = APIRouter(prefix="/faqs", tags=["faqs"])
-
-NOT_FOUND_MESSAGE = "FAQ が見つかりません"
 
 
 @router.get("")
@@ -44,7 +43,7 @@ def get_faq(faq_id: int) -> Faq:
     """ID を指定して FAQ を1件返す。非公開のものは返さない。"""
     faq = faq_service.get_published_faq(faq_id)
     if faq is None:
-        raise HTTPException(status_code=404, detail=NOT_FOUND_MESSAGE)
+        raise HTTPException(status_code=404, detail=FAQ_NOT_FOUND_MESSAGE)
     return faq
 
 
@@ -59,7 +58,7 @@ def update_faq(faq_id: int, data: FaqUpdate) -> Faq:
     """FAQ の質問・回答・分類を書き換える。公開状態は変えない。"""
     faq = faq_service.update_faq(faq_id, data)
     if faq is None:
-        raise HTTPException(status_code=404, detail=NOT_FOUND_MESSAGE)
+        raise HTTPException(status_code=404, detail=FAQ_NOT_FOUND_MESSAGE)
     return faq
 
 
@@ -67,7 +66,7 @@ def update_faq(faq_id: int, data: FaqUpdate) -> Faq:
 def delete_faq(faq_id: int) -> None:
     """FAQ を削除する。その FAQ への評価も消す。"""
     if not faq_service.delete_faq(faq_id):
-        raise HTTPException(status_code=404, detail=NOT_FOUND_MESSAGE)
+        raise HTTPException(status_code=404, detail=FAQ_NOT_FOUND_MESSAGE)
 
 
 @router.patch("/{faq_id}/publish")
@@ -75,5 +74,5 @@ def update_faq_publish(faq_id: int, data: FaqPublishUpdate) -> Faq:
     """FAQ の公開・非公開を切り替える。"""
     faq = faq_service.set_published(faq_id, data.is_published)
     if faq is None:
-        raise HTTPException(status_code=404, detail=NOT_FOUND_MESSAGE)
+        raise HTTPException(status_code=404, detail=FAQ_NOT_FOUND_MESSAGE)
     return faq
