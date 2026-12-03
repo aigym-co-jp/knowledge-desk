@@ -23,7 +23,7 @@ def test_update_faq_not_found(client: TestClient) -> None:
     response = client.put("/faqs/999", json=PAYLOAD)
 
     assert response.status_code == 404
-    assert response.json()["detail"] == "FAQ が見つかりません"
+    assert response.json()["error"]["message"] == "FAQ が見つかりません"
 
 
 def test_update_faq_requires_all_fields(client: TestClient) -> None:

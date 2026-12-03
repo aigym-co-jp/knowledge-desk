@@ -48,8 +48,29 @@ curl http://127.0.0.1:8000/faqs/1
 curl -X PATCH http://127.0.0.1:8000/faqs/1/publish   -H "Content-Type: application/json"   -d '{"is_published": false}'
 ```
 
-見つからないときは、状態コード 404 と次の本文を返す。
+## エラーの形
+
+エラーのときは、どのエンドポイントも同じ形の本文を返す。`code` はエラーの種類、`message` は表示に使える文。
 
 ```json
-{ "detail": "FAQ が見つかりません" }
+{ "error": { "code": "not_found", "message": "FAQ が見つかりません" } }
+```
+
+| 場面 | 状態コード | `code` |
+|---|---|---|
+| 対象が見つからない（存在しないパスを含む） | 404 | `not_found` |
+| 入力の不備 | 422 | `validation_error` |
+| 許可されていないメソッド | 405 | `method_not_allowed` |
+| そのほか | そのまま | `http_error` |
+
+入力の不備のときは、`details` に、不備のある項目と理由が入る。
+
+```json
+{
+  "error": {
+    "code": "validation_error",
+    "message": "入力に不備があります",
+    "details": [{ "field": "body.answer", "message": "Field required" }]
+  }
+}
 ```

@@ -22,7 +22,7 @@ def test_delete_faq_not_found(client: TestClient) -> None:
     response = client.delete("/faqs/999")
 
     assert response.status_code == 404
-    assert response.json()["detail"] == "FAQ が見つかりません"
+    assert response.json()["error"]["message"] == "FAQ が見つかりません"
 
 
 def test_deleted_id_is_not_reused(client: TestClient) -> None:

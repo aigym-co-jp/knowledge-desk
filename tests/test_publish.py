@@ -15,7 +15,7 @@ def test_update_faq_publish_not_found(client: TestClient) -> None:
     response = client.patch("/faqs/999/publish", json={"is_published": False})
 
     assert response.status_code == 404
-    assert response.json()["detail"] == "FAQ が見つかりません"
+    assert response.json()["error"]["message"] == "FAQ が見つかりません"
 
 
 def test_list_faqs_hides_unpublished(client: TestClient) -> None:
