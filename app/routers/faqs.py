@@ -41,6 +41,13 @@ def update_faq(faq_id: int, data: FaqUpdate) -> Faq:
     return faq
 
 
+@router.delete("/{faq_id}", status_code=204)
+def delete_faq(faq_id: int) -> None:
+    """FAQ を削除する。"""
+    if not store.delete(faq_id):
+        raise HTTPException(status_code=404, detail="FAQ が見つかりません")
+
+
 @router.patch("/{faq_id}/publish")
 def update_faq_publish(faq_id: int, data: FaqPublishUpdate) -> Faq:
     """FAQ の公開・非公開を切り替える。"""

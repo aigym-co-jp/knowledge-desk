@@ -43,6 +43,13 @@ class FaqStore:
         self._faqs[faq_id] = updated
         return updated
 
+    def delete(self, faq_id: int) -> bool:
+        """FAQ を消す。消したら True、対象がなければ False を返す。"""
+        if faq_id not in self._faqs:
+            return False
+        del self._faqs[faq_id]
+        return True
+
     def set_published(self, faq_id: int, is_published: bool) -> Faq | None:
         """公開状態を書き換える。対象がなければ None を返す。"""
         faq = self._faqs.get(faq_id)

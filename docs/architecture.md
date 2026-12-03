@@ -22,6 +22,7 @@ tests/
   test_publish.py  公開・非公開の切り替えのテスト
   test_health.py   ヘルスチェックのテスト
   test_update.py   FAQ の更新のテスト
+  test_delete.py   FAQ の削除のテスト
 ```
 
 ## データの持ち方
