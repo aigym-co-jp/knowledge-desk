@@ -41,3 +41,11 @@ uv run mypy app             # 型チェック
 ## データについて
 
 データはメモリ上に持ちます。起動時に `app/data/faqs.json` のサンプルを読み込み、再起動すると元に戻ります。
+
+## チケット参照の MCP サーバー
+
+`mcp_server/ticket_server.py` は、`mcp_server/tickets.json` のチケットを返す MCP サーバーです（ツールは `list_tickets` と `get_ticket`）。エージェントから要望や不具合報告を参照するために使います。
+
+```bash
+uv run python mcp_server/ticket_server.py   # stdio で起動。何も表示されず、入力を待ち続けるのが正常。Ctrl+C で止める
+```

@@ -11,3 +11,4 @@
 | `codex-config.sample.toml` | 第6講 | `.codex/config.toml` を書くときの見本（承認とサンドボックス） |
 | `hooks/pre_tool_use.template.py` | 第8講 | `.claude/hooks/` にコピーして、止めたいコマンドの条件を書く |
 | `hooks/hooks-settings.sample.json` | 第8講 | `.claude/settings.json` の `hooks` に書き足すときの形の見本 |
+| `SKILL.template.md` | 第9講 | `.claude/skills/<名前>/SKILL.md` にコピーして、手順と出力の書式を書く |
