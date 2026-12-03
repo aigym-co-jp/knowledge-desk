@@ -25,6 +25,16 @@ def test_delete_faq_not_found(client: TestClient) -> None:
     assert response.json()["detail"] == "FAQ が見つかりません"
 
 
+def test_deleted_id_is_not_reused(client: TestClient) -> None:
+    payload = {"question": "質問", "answer": "回答", "category": "総務"}
+    first = client.post("/faqs", json=payload).json()
+    client.delete(f"/faqs/{first['id']}")
+
+    second = client.post("/faqs", json=payload).json()
+
+    assert second["id"] != first["id"]
+
+
 def test_delete_unpublished_faq(client: TestClient) -> None:
     client.patch("/faqs/1/publish", json={"is_published": False})
 

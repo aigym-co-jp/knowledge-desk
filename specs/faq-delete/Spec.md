@@ -35,6 +35,7 @@
   - 削除した FAQ への `GET /faqs/{id}` が 404 になり、一覧（`include_unpublished=true`）にも出ない
   - ない ID への `DELETE` が 404 になる
   - 非公開の FAQ を削除できる
+  - 最後に登録した FAQ を削除してから登録しても、同じ ID が付かない（レビューの指摘を受けて追加）
 - [ ] `bash scripts/verify.sh` が最後まで通る（既存のテストを書き換えていない）。
 - [ ] `docs/api.md` に `DELETE /faqs/{id}` がある。
 

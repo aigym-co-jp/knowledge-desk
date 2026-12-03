@@ -15,12 +15,14 @@ DATA_PATH = Path(__file__).parent / "data" / "faqs.json"
 class FaqStore:
     def __init__(self) -> None:
         self._faqs: dict[int, Faq] = {}
+        self._next_id = 1
         self.reset()
 
     def reset(self) -> None:
         """サンプルデータを読み直して、最初の状態に戻す。"""
         raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
         self._faqs = {item["id"]: Faq(**item) for item in raw}
+        self._next_id = max(self._faqs, default=0) + 1
 
     def all(self) -> list[Faq]:
         return list(self._faqs.values())
@@ -29,7 +31,9 @@ class FaqStore:
         return self._faqs.get(faq_id)
 
     def add(self, data: FaqCreate) -> Faq:
-        new_id = max(self._faqs, default=0) + 1
+        # 削除された FAQ の ID を使い回さないよう、最大値からではなく通し番号で付ける
+        new_id = self._next_id
+        self._next_id += 1
         faq = Faq(id=new_id, **data.model_dump())
         self._faqs[new_id] = faq
         return faq
