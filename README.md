@@ -23,24 +23,21 @@ uv run fastapi dev
 
 ## エンドポイント
 
-| メソッド | パス | 内容 |
-|---|---|---|
-| GET | `/faqs` | FAQ の一覧 |
-| GET | `/faqs/{id}` | FAQ を1件取得 |
-| POST | `/faqs` | FAQ を登録 |
+FAQ の一覧・取得・登録・更新・削除、公開と非公開の切り替え、評価の投稿と集計、カテゴリの一覧があります。
+
+エンドポイントの一覧と、項目の説明は [docs/api.md](docs/api.md) にあります。
 
 ## テストとチェック
 
 ```bash
-uv run pytest               # テスト
-uv run ruff check .         # リント
-uv run ruff format --check . # 整形の確認
-uv run mypy app             # 型チェック
+bash scripts/verify.sh   # テスト、リント、整形の確認、型チェックをまとめて実行
 ```
+
+個別のコマンドは [docs/setup.md](docs/setup.md) にあります。
 
 ## データについて
 
-データはメモリ上に持ちます。起動時に `app/data/faqs.json` のサンプルを読み込み、再起動すると元に戻ります。
+データはメモリ上に持ちます。起動時に `app/data/faqs.json` のサンプルを読み込み、再起動すると元に戻ります。評価のデータも、再起動すると消えます。
 
 ## チケット参照の MCP サーバー
 
