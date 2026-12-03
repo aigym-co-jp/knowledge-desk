@@ -15,3 +15,4 @@
 | `verify.template.sh` | 第10講 | `scripts/verify.sh` にコピーして、4つの検証コマンドを書く |
 | `hooks/stop.template.py` | 第10講 | `.claude/hooks/` にコピーして、終了前の確認を書く |
 | `lec10/planted-bug.patch` | 第10講 | 検証ループの演習用。`git apply templates/lec10/planted-bug.patch` で、わざと不具合を入れる（テスト・リント・整形・型チェックが1つずつ失敗する） |
+| `troubleshooting.template.md` | 第12講 | `docs/troubleshooting.md` にコピーして、切り分けの早見表を作る |
