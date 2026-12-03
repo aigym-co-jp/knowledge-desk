@@ -89,3 +89,13 @@ def test_get_feedback_summary_faq_not_found(client: TestClient) -> None:
     response = client.get("/faqs/999/feedback/summary")
 
     assert response.status_code == 404
+
+
+def test_delete_faq_removes_its_feedback(client: TestClient) -> None:
+    client.post("/faqs/3/feedback", json={"helpful": True})
+    client.post("/faqs/4/feedback", json={"helpful": True})
+
+    client.delete("/faqs/3")
+
+    assert client.get("/faqs/3/feedback/summary").status_code == 404
+    assert client.get("/faqs/4/feedback/summary").json()["total"] == 1

@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, HTTPException
 
+from app.feedback_store import feedback_store
 from app.models import Faq, FaqCreate, FaqPublishUpdate, FaqUpdate
 from app.store import store
 
@@ -43,9 +44,10 @@ def update_faq(faq_id: int, data: FaqUpdate) -> Faq:
 
 @router.delete("/{faq_id}", status_code=204)
 def delete_faq(faq_id: int) -> None:
-    """FAQ を削除する。"""
+    """FAQ を削除する。その FAQ への評価も消す。"""
     if not store.delete(faq_id):
         raise HTTPException(status_code=404, detail="FAQ が見つかりません")
+    feedback_store.delete_by_faq(faq_id)
 
 
 @router.patch("/{faq_id}/publish")
