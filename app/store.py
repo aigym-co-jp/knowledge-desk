@@ -34,5 +34,14 @@ class FaqStore:
         self._faqs[new_id] = faq
         return faq
 
+    def set_published(self, faq_id: int, is_published: bool) -> Faq | None:
+        """公開状態を書き換える。対象がなければ None を返す。"""
+        faq = self._faqs.get(faq_id)
+        if faq is None:
+            return None
+        updated = faq.model_copy(update={"is_published": is_published})
+        self._faqs[faq_id] = updated
+        return updated
+
 
 store = FaqStore()

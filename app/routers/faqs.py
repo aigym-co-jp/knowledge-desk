@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, HTTPException
 
-from app.models import Faq, FaqCreate
+from app.models import Faq, FaqCreate, FaqPublishUpdate
 from app.store import store
 
 router = APIRouter(prefix="/faqs", tags=["faqs"])
@@ -27,3 +27,12 @@ def get_faq(faq_id: int) -> Faq:
 def create_faq(data: FaqCreate) -> Faq:
     """FAQ を登録する。"""
     return store.add(data)
+
+
+@router.patch("/{faq_id}/publish")
+def update_faq_publish(faq_id: int, data: FaqPublishUpdate) -> Faq:
+    """FAQ の公開・非公開を切り替える。"""
+    faq = store.set_published(faq_id, data.is_published)
+    if faq is None:
+        raise HTTPException(status_code=404, detail="FAQ が見つかりません")
+    return faq
