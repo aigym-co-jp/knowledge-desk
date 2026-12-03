@@ -10,6 +10,13 @@ def test_delete_faq_returns_no_content(client: TestClient) -> None:
     assert response.content == b""
 
 
+def test_delete_faq_returns_deleted_faq(client: TestClient) -> None:
+    response = client.delete("/faqs/2")
+
+    assert response.status_code == 200
+    assert response.json()["id"] == 2
+
+
 def test_deleted_faq_is_gone(client: TestClient) -> None:
     client.delete("/faqs/1")
 

@@ -23,7 +23,7 @@
       "Read(./secrets/**)",
       "Edit(./config/production.json)"
     ],
-    "defaultMode": "default"
+    "defaultMode": "acceptEdits"
   },
   "hooks": {
     "PreToolUse": [
