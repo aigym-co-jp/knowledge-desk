@@ -7,11 +7,14 @@ app/
   store.py         データの保存場所（メモリ上）
   routers/
     faqs.py        FAQ のエンドポイント
+    health.py      ヘルスチェックのエンドポイント
   data/
     faqs.json      起動時に読み込むサンプルデータ
 tests/
   conftest.py      テスト共通の準備（データを元に戻す、クライアントを作る）
   test_faqs.py     FAQ のエンドポイントのテスト
+  test_publish.py  公開・非公開の切り替えのテスト
+  test_health.py   ヘルスチェックのテスト
 ```
 
 ## データの持ち方

@@ -2,8 +2,9 @@
 
 from fastapi import FastAPI
 
-from app.routers import faqs
+from app.routers import faqs, health
 
 app = FastAPI(title="ナレッジデスク", description="社内FAQ API", version="0.1.0")
 
 app.include_router(faqs.router)
+app.include_router(health.router)
