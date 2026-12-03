@@ -30,3 +30,10 @@ class FaqPublishUpdate(BaseModel):
     """公開・非公開を切り替えるときの入力。"""
 
     is_published: bool
+
+
+class CategoryCount(BaseModel):
+    """カテゴリの名前と、そのカテゴリの公開中の FAQ の件数。"""
+
+    name: str
+    count: int
