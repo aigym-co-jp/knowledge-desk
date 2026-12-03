@@ -65,6 +65,7 @@ git worktree remove ../knowledge-desk-b
 |---|---|---|---|
 | `researcher` | コードと文書を読んで調べる。ファイルは変更しない | Read、Glob、Grep | 結論、根拠（ファイルと行）、影響を受けるファイル、分からなかったこと。40行以内 |
 | `test-writer` | `tests/` にテストを書く。`app/` は変更しない | Read、Glob、Grep、Edit、Write、Bash | 足したテスト、実行結果、失敗したテストと考えられる原因 |
+| `verifier` | Spec の完了基準を、実装した役とは別の立場で確かめる。ファイルは変更しない。Codex 用の定義（`.codex/agents/verifier.toml`）もある | Read、Glob、Grep、Bash | 判定、完了基準ごとの結果と根拠、範囲の確認 |
 
 呼び方の例:
 

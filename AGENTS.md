@@ -23,6 +23,7 @@
 | 権限と作業範囲の設定 | `docs/permissions.md` |
 | 検証の中身、完了の条件、繰り返しの上限 | `docs/verification.md` |
 | Claude Code と Codex の使い分け | `docs/tool-roles.md` |
+| 取り入れた設計と、その理由 | `docs/decisions/` |
 | エージェントを分けるかどうかの基準と、サブエージェント | `docs/multi-agent.md` |
 | うまくいかないときの切り分けと、範囲を書いた依頼の型 | `docs/troubleshooting.md` |
 | Hook の一覧と、動かないときの確認 | `docs/hooks.md` |
@@ -46,6 +47,7 @@
 - コードを変えたら、`bash scripts/verify.sh` が最後まで通るまで直す。通ったことを確かめてから、完了を報告する。
 - 通すためにテストの期待値を書き換えない。テストが Spec と食い違っていると考えたら、変えずに止まり、理由を報告する。
 - 同じ失敗が、直しても2回続いたら、作業を止めて、試したことと分かったことを報告する。
+- Spec のある作業では、完了を報告する前に、検証役のサブエージェント `verifier` に Spec の完了基準を確かめさせ、その結果を報告に含める。
 
 ## 仕様と計画（Spec と Plan）
 

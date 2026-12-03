@@ -50,4 +50,4 @@
 | 巻き戻し | チェックポイント（`/rewind`）がある | 作業の前後に Git でコミットして戻れるようにする |
 | セッションの再開 | `claude --continue`、`/resume` | `codex resume --last`、`/resume` |
 
-このリポジトリでは、Hook とサブエージェントは Claude Code の側だけに定義している。
+このリポジトリでは、Hook は Claude Code の側だけに定義している。サブエージェントは、検証役の `verifier` だけを両方に定義している（`.claude/agents/verifier.md` と `.codex/agents/verifier.toml`）。
