@@ -2,22 +2,23 @@
 
 - 対象: `specs/faq-publish/Spec.md`、`specs/faq-publish/Plan.md`
 - 作業ブランチ: `feature/faq-publish`
-- 最終更新: 2026-12-03 10:40（Claude Code）
+- 最終更新: 2026-12-03 11:25（Codex）
 
 ## いまの状態
 
-Plan の手順1〜3が終わり、コミット済み。`uv run pytest` は7件すべて通る。一覧と1件取得は、まだ非公開の FAQ も返す。
+Plan の手順1〜5がすべて終わった。Spec の完了基準を満たしている。`uv run pytest` は12件すべて通り、リント、整形の確認、型チェックも通る。
 
 ## 済んだこと
 
 - [x] 手順1: `Faq` と `FaqCreate` に `is_published`（既定 `true`）を足した
 - [x] 手順2: `app/store.py` に `set_published` を足した
-- [x] 手順3: `PATCH /faqs/{id}/publish` と、テスト2件（切り替えの成功、ない ID は 404）を足した
+- [x] 手順3: `PATCH /faqs/{id}/publish` と、テスト2件を足した
+- [x] 手順4: `GET /faqs` を公開中だけにし、`include_unpublished` を足した。`GET /faqs/{id}` は非公開なら 404。テスト5件を足した
+- [x] 手順5: `docs/api.md` を直し、「最後の確認」の4つのコマンドを通した
 
 ## 次にやること
 
-1. 手順4: `app/routers/faqs.py` の `list_faqs` を公開中だけ返すようにし、クエリ `include_unpublished`（既定 `false`）を足す。`get_faq` は非公開なら 404 にする。`tests/test_publish.py` に、Spec の完了基準にある残り3つのテスト（一覧に出ない、`include_unpublished=true` で出る、非公開は 404、公開に戻すと出る）を足す。
-2. 手順5: `docs/api.md` に `PATCH /faqs/{id}/publish`、`is_published`、`include_unpublished` を書く。そのあと Plan の「最後の確認」を実行する。
+なし（この作業は完了）。次の作業を始めるときに、このファイルを書き換える。
 
 ## 判断の記録
 
@@ -25,6 +26,8 @@ Plan の手順1〜3が終わり、コミット済み。`uv run pytest` は7件�
 - 切り替えの入力は専用のモデル `FaqPublishUpdate` にした。`FaqCreate` を使い回すと、質問や回答まで必須になるため。
 - `set_published` は、見つからないとき `None` を返す（`docs/design-rules.md` の「保存の層は例外を投げない」に合わせた）。
 - サンプルデータ `app/data/faqs.json` には `is_published` を書き足していない。既定値で公開になるので、Spec の「8件は公開のまま」を満たす。
+- 非公開の FAQ への `GET /faqs/{id}` は、見つからないときと同じ 404 と同じ `detail` にした。非公開の FAQ があることを外へ知らせないため。
+- 手順4は、手順1〜3とは別のセッション（Codex）で、このファイルだけを手がかりに再開して実装した。
 
 ## 再開の手順
 

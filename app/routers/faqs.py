@@ -9,16 +9,19 @@ router = APIRouter(prefix="/faqs", tags=["faqs"])
 
 
 @router.get("")
-def list_faqs() -> list[Faq]:
-    """FAQ の一覧を返す。"""
-    return store.all()
+def list_faqs(include_unpublished: bool = False) -> list[Faq]:
+    """FAQ の一覧を返す。既定では公開中のものだけを返す。"""
+    faqs = store.all()
+    if include_unpublished:
+        return faqs
+    return [faq for faq in faqs if faq.is_published]
 
 
 @router.get("/{faq_id}")
 def get_faq(faq_id: int) -> Faq:
-    """ID を指定して FAQ を1件返す。"""
+    """ID を指定して FAQ を1件返す。非公開のものは返さない。"""
     faq = store.get(faq_id)
-    if faq is None:
+    if faq is None or not faq.is_published:
         raise HTTPException(status_code=404, detail="FAQ が見つかりません")
     return faq
 

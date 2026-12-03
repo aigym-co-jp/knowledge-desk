@@ -2,9 +2,16 @@
 
 | メソッド | パス | 内容 | 成功時 | 失敗時 |
 |---|---|---|---|---|
-| GET | `/faqs` | FAQ の一覧を返す | 200 | — |
-| GET | `/faqs/{id}` | FAQ を1件返す | 200 | 404（見つからない） |
+| GET | `/faqs` | 公開中の FAQ の一覧を返す | 200 | — |
+| GET | `/faqs/{id}` | 公開中の FAQ を1件返す | 200 | 404（見つからない、または非公開） |
 | POST | `/faqs` | FAQ を登録する | 201 | 422（入力の不備） |
+| PATCH | `/faqs/{id}/publish` | FAQ の公開・非公開を切り替える | 200 | 404（見つからない） |
+
+## クエリ
+
+| エンドポイント | クエリ | 既定 | 説明 |
+|---|---|---|---|
+| `GET /faqs` | `include_unpublished` | `false` | `true` にすると、非公開の FAQ も含めて返す |
 
 ## FAQ の項目
 
@@ -14,6 +21,7 @@
 | `question` | 文字列 | 質問 |
 | `answer` | 文字列 | 回答 |
 | `category` | 文字列 | 分類（例: 人事、経理、IT、総務） |
+| `is_published` | 真偽値 | 公開しているか。登録時に省略すると `true` |
 
 ## 例
 
@@ -26,8 +34,15 @@ curl http://127.0.0.1:8000/faqs/1
   "question": "有給休暇はどこから申請しますか？",
   "answer": "勤怠システムの「休暇申請」から申請します。取得日の3営業日前までに上長の承認を受けてください。",
   "category": "人事",
+  "is_published": true,
   "id": 1
 }
+```
+
+公開・非公開の切り替えは、本文に `is_published` だけを入れて送る。
+
+```bash
+curl -X PATCH http://127.0.0.1:8000/faqs/1/publish   -H "Content-Type: application/json"   -d '{"is_published": false}'
 ```
 
 見つからないときは、状態コード 404 と次の本文を返す。
