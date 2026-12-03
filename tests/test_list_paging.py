@@ -75,3 +75,25 @@ def test_list_faqs_rejects_invalid_paging(
     response = client.get("/faqs", params=params)
 
     assert response.status_code == 422
+
+
+def test_list_faqs_second_page_continues_from_first_page(client: TestClient) -> None:
+    """T-106 の再現テスト。1ページ目と2ページ目の境目で、FAQ が抜けない。"""
+    first = client.get("/faqs", params={"page": 1, "per_page": 3})
+    second = client.get("/faqs", params={"page": 2, "per_page": 3})
+
+    assert ids_of(first.json()) == [1, 2, 3]
+    assert ids_of(second.json()) == [4, 5, 6]
+
+
+@pytest.mark.parametrize("per_page", [1, 2, 3, 5, 8, 20])
+def test_list_faqs_pages_cover_all_faqs_once(client: TestClient, per_page: int) -> None:
+    """ページを順に取得すると、すべての FAQ が、抜けも重なりもなく1回ずつ出る。"""
+    collected: list[object] = []
+    for page in range(1, 10):
+        response = client.get("/faqs", params={"page": page, "per_page": per_page})
+        if not response.json():
+            break
+        collected.extend(ids_of(response.json()))
+
+    assert collected == [1, 2, 3, 4, 5, 6, 7, 8]

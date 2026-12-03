@@ -40,13 +40,9 @@ def list_faqs(
 
     page = page or 1
     per_page = per_page or DEFAULT_PER_PAGE
+    # 位置は 0 から数える。page ページ目は、(page - 1) * per_page 番目から per_page 件
     first = (page - 1) * per_page
-    last = first + per_page
-    if page > 1:
-        # 2ページ目以降は、前のページの最後の次から始める
-        first += 1
-        last += 1
-    return faqs[first:last]
+    return faqs[first : first + per_page]
 
 
 @router.get("/{faq_id}")
