@@ -4,9 +4,11 @@
 app/
   main.py          アプリの入口。FastAPI のアプリを作り、ルーターを登録する
   models.py        データ型（Pydantic のモデル）
+  errors.py        エラーの応答の形をそろえる例外ハンドラー
   store.py         データの保存場所（メモリ上）
   routers/
     faqs.py        FAQ のエンドポイント
+    categories.py  カテゴリの一覧のエンドポイント
     health.py      ヘルスチェックのエンドポイント
   data/
     faqs.json      起動時に読み込むサンプルデータ
@@ -24,6 +26,8 @@ tests/
   test_update.py   FAQ の更新のテスト
   test_delete.py   FAQ の削除のテスト
   test_input_validation.py  入力の不備に対する応答のテスト
+  test_categories.py  カテゴリの一覧のテスト
+  test_errors.py   エラーの応答の形のテスト
 ```
 
 ## データの持ち方
