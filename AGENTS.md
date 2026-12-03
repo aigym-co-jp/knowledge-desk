@@ -22,6 +22,7 @@
 | 設計上の決まり（層の分け方、命名、エラーの返し方） | `docs/design-rules.md` |
 | 権限と作業範囲の設定 | `docs/permissions.md` |
 | 検証の中身、完了の条件、繰り返しの上限 | `docs/verification.md` |
+| エージェントを分けるかどうかの基準と、サブエージェント | `docs/multi-agent.md` |
 | うまくいかないときの切り分けと、範囲を書いた依頼の型 | `docs/troubleshooting.md` |
 | Hook の一覧と、動かないときの確認 | `docs/hooks.md` |
 | Skill の一覧と置き場所、MCP サーバー | `docs/skills-and-mcp.md` |

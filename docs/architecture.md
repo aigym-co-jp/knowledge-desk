@@ -23,6 +23,7 @@ tests/
   test_health.py   ヘルスチェックのテスト
   test_update.py   FAQ の更新のテスト
   test_delete.py   FAQ の削除のテスト
+  test_input_validation.py  入力の不備に対する応答のテスト
 ```
 
 ## データの持ち方
