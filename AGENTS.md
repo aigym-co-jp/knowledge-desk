@@ -19,6 +19,7 @@
 | エンドポイントの仕様 | `docs/api.md` |
 | テストの書き方と実行のしかた | `docs/testing.md` |
 | 設計上の決まり（層の分け方、命名、エラーの返し方） | `docs/design-rules.md` |
+| 権限と作業範囲の設定 | `docs/permissions.md` |
 | 機能ごとの仕様と計画 | `specs/<機能名>/Spec.md`、`Plan.md` |
 
 ## 作業の決まり
