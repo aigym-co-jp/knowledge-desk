@@ -1,21 +1,52 @@
 """FAQ のエンドポイント。"""
 
-from fastapi import APIRouter, HTTPException
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Query, Response
 
 from app.feedback_store import feedback_store
-from app.models import Faq, FaqCreate, FaqPublishUpdate, FaqUpdate
+from app.models import Category, Faq, FaqCreate, FaqPublishUpdate, FaqUpdate
 from app.store import store
 
 router = APIRouter(prefix="/faqs", tags=["faqs"])
 
+DEFAULT_PER_PAGE = 20
+MAX_PER_PAGE = 100
+
 
 @router.get("")
-def list_faqs(include_unpublished: bool = False) -> list[Faq]:
-    """FAQ の一覧を返す。既定では公開中のものだけを返す。"""
+def list_faqs(
+    response: Response,
+    include_unpublished: bool = False,
+    category: Category | None = None,
+    page: Annotated[int | None, Query(ge=1)] = None,
+    per_page: Annotated[int | None, Query(ge=1, le=MAX_PER_PAGE)] = None,
+) -> list[Faq]:
+    """FAQ の一覧を返す。既定では公開中のものだけを返す。
+
+    category で絞り込み、page と per_page でページを分けて取得できる。
+    絞り込んだあとの件数は、応答ヘッダー X-Total-Count に入れる。
+    """
     faqs = store.all()
-    if include_unpublished:
+    if not include_unpublished:
+        faqs = [faq for faq in faqs if faq.is_published]
+    if category is not None:
+        faqs = [faq for faq in faqs if faq.category == category]
+    response.headers["X-Total-Count"] = str(len(faqs))
+
+    # page も per_page も指定がなければ、ページ分けをせずに全件を返す
+    if page is None and per_page is None:
         return faqs
-    return [faq for faq in faqs if faq.is_published]
+
+    page = page or 1
+    per_page = per_page or DEFAULT_PER_PAGE
+    first = (page - 1) * per_page
+    last = first + per_page
+    if page > 1:
+        # 2ページ目以降は、前のページの最後の次から始める
+        first += 1
+        last += 1
+    return faqs[first:last]
 
 
 @router.get("/{faq_id}")

@@ -33,6 +33,7 @@ tests/
   test_errors.py   エラーの応答の形のテスト
   test_input_rules.py  入力の決まり（文字数、カテゴリ）のテスト
   test_feedback.py  FAQ への評価のテスト
+  test_list_paging.py  一覧の絞り込みとページ送りのテスト
 ```
 
 ## データの持ち方
