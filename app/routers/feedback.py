@@ -1,5 +1,7 @@
 """FAQ への評価（フィードバック）のエンドポイント。"""
 
+from decimal import ROUND_HALF_UP, Decimal
+
 from fastapi import APIRouter, HTTPException
 
 from app.feedback_store import feedback_store
@@ -26,7 +28,11 @@ def get_feedback_summary(faq_id: int) -> FeedbackSummary:
     items = feedback_store.list_by_faq(faq_id)
     total = len(items)
     helpful_count = len([item for item in items if item.helpful])
-    helpful_rate = round(helpful_count / total, 2) if total > 0 else None
+    helpful_rate = None
+    if total > 0:
+        # round() は 0.125 を 0.12 にする（偶数への丸め）。四捨五入にするため Decimal を使う
+        rate = Decimal(helpful_count) / Decimal(total)
+        helpful_rate = float(rate.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
     return FeedbackSummary(
         faq_id=faq_id,
         helpful_count=helpful_count,

@@ -67,6 +67,17 @@ def test_get_feedback_summary(client: TestClient) -> None:
     }
 
 
+def test_get_feedback_summary_rounds_half_up(client: TestClient) -> None:
+    client.post("/faqs/3/feedback", json={"helpful": True})
+    for _ in range(7):
+        client.post("/faqs/3/feedback", json={"helpful": False})
+
+    response = client.get("/faqs/3/feedback/summary")
+
+    # 1 ÷ 8 = 0.125 → 四捨五入で 0.13
+    assert response.json()["helpful_rate"] == 0.13
+
+
 def test_get_feedback_summary_without_feedback(client: TestClient) -> None:
     response = client.get("/faqs/3/feedback/summary")
 
