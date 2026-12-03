@@ -22,3 +22,7 @@ CLAUDE.local.md
 .vscode/
 .idea/
 .DS_Store
+
+# 作業ツリーと、公開ハーネスが作る状態のフォルダ
+.claude/worktrees/
+.omc/
