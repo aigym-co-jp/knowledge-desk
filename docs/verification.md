@@ -21,6 +21,25 @@ bash scripts/verify.sh
 - 整形の確認で失敗したら、`uv run ruff format .` で直せる。
 - `ruff format` は、Markdown の中の Python のコードブロックも対象にする。
 
+## CI（GitHub Actions）
+
+`.github/workflows/ci.yml` が、`main` への push とプルリクエストで、手元と同じ `bash scripts/verify.sh` を実行する。
+
+- 手元と CI で、同じスクリプトを実行する。検証の中身を変えるときは `scripts/verify.sh` だけを直す。ワークフローに検証のコマンドを直接書かない。
+- 依存は `uv sync --locked` で入れる。`pyproject.toml` と `uv.lock` がずれていると、ここで失敗する。
+- 手元の検証は、飛ばすことができてしまう（Hook のない別のツールから push する、など）。CI は、プルリクエストごとに必ず走る。
+
+| 確かめる場所 | いつ走るか | 止められるもの |
+|---|---|---|
+| 手元（`verify.sh`、Stop フック） | 作業の途中と終わり | 失敗をその場で直せる。飛ばすこともできる |
+| CI | push とプルリクエスト | 検証の通っていない変更が `main` に入るのを止める |
+
+結果の確かめ方:
+
+```bash
+gh pr checks --watch    # 今のブランチのプルリクエストの CI を、終わるまで見る
+```
+
 ## 完了の条件
 
 コードを変えた作業は、`bash scripts/verify.sh` が最後まで通ったときに完了とする。エージェントへの依頼にも、完了の条件としてこれを書く。
