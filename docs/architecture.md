@@ -21,7 +21,7 @@ mcp_server/
   ticket_server.py チケット参照の MCP サーバー（アプリ本体とは別のプログラム）
   tickets.json     チケットのデータ
 scripts/
-  verify.sh        検証をまとめて実行する（テスト、リント、整形の確認、型チェック）
+  verify.sh        検証をまとめて実行する（テスト、リント、整形の確認、型チェック、Skill のコピーの確認）
   sync_skills.py   Skill を .claude/skills から .agents/skills へコピーする
   list_routes.py   登録されているエンドポイントを一覧する（文書との照合に使う）
 tests/

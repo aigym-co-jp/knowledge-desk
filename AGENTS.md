@@ -7,7 +7,7 @@
 ## よく使うコマンド
 
 - 準備: `uv sync`
-- 検証（テスト、リント、整形の確認、型チェック）: `bash scripts/verify.sh`
+- 検証（テスト、リント、整形の確認、型チェック、Skill のコピーの確認）: `bash scripts/verify.sh`
 - テストだけ: `uv run pytest`
 - 起動: `uv run fastapi dev`
 
@@ -25,6 +25,7 @@
 | Claude Code と Codex の使い分け | `docs/tool-roles.md` |
 | 取り入れた設計と、その理由 | `docs/decisions/` |
 | エージェントを分けるかどうかの基準と、サブエージェント | `docs/multi-agent.md` |
+| これまでの失敗と、直した部品 | `docs/failure-log.md` |
 | うまくいかないときの切り分けと、範囲を書いた依頼の型 | `docs/troubleshooting.md` |
 | Hook の一覧と、動かないときの確認 | `docs/hooks.md` |
 | Skill の一覧と置き場所、MCP サーバー | `docs/skills-and-mcp.md` |
@@ -36,7 +37,6 @@
 - 返答、コメント、docstring、コミットメッセージは日本語で書く。
 - 頼まれた範囲だけを変える。関係のないファイルは書き換えない。範囲の外を変える必要が出たら、変えずに止まって報告する。
 - エンドポイントを足す・変えるときは、同じ変更の中でテストと `docs/api.md` を直す。
-- コードは読みやすく、保守しやすく書く。
 - コミットの前に、差分の要約（変えたファイルと、ファイルごとの目的）を報告する。人が確かめてからコミットする。
 - コミットメッセージは `<種類>: <要約>` の書式で書く（種類の一覧は `docs/git-workflow.md`）。
 - 機能を足し終えたら、Skill `doc-sync-check` で、コードと文書の食い違いを確かめる。

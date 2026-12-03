@@ -8,7 +8,7 @@
 bash scripts/verify.sh
 ```
 
-次の4つを、この順で実行する。どれか1つでも失敗すると、その場で止まり、0 以外の終了コードで終わる。
+次の5つを、この順で実行する。どれか1つでも失敗すると、その場で止まり、0 以外の終了コードで終わる。
 
 | 順 | 検証 | コマンド | 何を見つけるか |
 |---|---|---|---|
@@ -16,6 +16,7 @@ bash scripts/verify.sh
 | 2 | リント | `uv run ruff check .` | 使っていない import、誤りやすい書き方 |
 | 3 | 整形の確認 | `uv run ruff format --check .` | 整形されていないファイル |
 | 4 | 型チェック | `uv run mypy app` | 型の食い違い |
+| 5 | Skill のコピーの確認 | `uv run python scripts/sync_skills.py --check` | `.claude/skills/` と `.agents/skills/` のずれ |
 
 - Windows では Git Bash で実行する。
 - 整形の確認で失敗したら、`uv run ruff format .` で直せる。

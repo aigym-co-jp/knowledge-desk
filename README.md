@@ -30,7 +30,7 @@ FAQ の一覧・取得・登録・更新・削除、公開と非公開の切り�
 ## テストとチェック
 
 ```bash
-bash scripts/verify.sh   # テスト、リント、整形の確認、型チェックをまとめて実行
+bash scripts/verify.sh   # テスト、リント、整形の確認、型チェック、Skill のコピーの確認をまとめて実行
 ```
 
 個別のコマンドは [docs/setup.md](docs/setup.md) にあります。

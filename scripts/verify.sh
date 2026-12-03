@@ -4,16 +4,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-echo "== 1/4 テスト (pytest) =="
+echo "== 1/5 テスト (pytest) =="
 uv run pytest
 
-echo "== 2/4 リント (ruff check) =="
+echo "== 2/5 リント (ruff check) =="
 uv run ruff check .
 
-echo "== 3/4 整形の確認 (ruff format --check) =="
+echo "== 3/5 整形の確認 (ruff format --check) =="
 uv run ruff format --check .
 
-echo "== 4/4 型チェック (mypy) =="
+echo "== 4/5 型チェック (mypy) =="
 uv run mypy app
+
+echo "== 5/5 Skill のコピーの確認 (sync_skills --check) =="
+uv run python scripts/sync_skills.py --check
 
 echo "verify: すべて通りました"
