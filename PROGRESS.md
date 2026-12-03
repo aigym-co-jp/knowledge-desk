@@ -28,8 +28,8 @@ Plan の手順1〜6がすべて終わった。`bash scripts/verify.sh` は通る
 - コメントの正規化（前後の空白を取り除く、空ならコメントなしにする、500 文字を超えたら不備にする）は、`FeedbackCreate` の検証（`field_validator`）に書いた。`StringConstraints` だと、空白だけのコメントを `null` にできないため。
 - 評価の保存場所は、FAQ の保存場所（`app/store.py`）とは別のファイルにした。Spec の「変えてよいファイル」のとおり。
 - 評価の `id` は、FAQ をまたいだ通し番号にした（Spec のとおり）。
-- 集計は、ルーターの中で数えている（`app/routers/feedback.py`）。`docs/design-rules.md` の層の分け方では、処理はルーターに書くことになっているため。
-- FAQ の削除で評価を消す処理は、`app/routers/faqs.py` の `delete_faq` に書いた。保存の層どうしを直接つながないため。
+- 集計は、`app/services/feedback_service.py` の `summarize` で数えている。最初はルーター（`app/routers/feedback.py`）に書いたが、サービス層への分離（`specs/service-layer/`）で、`docs/design-rules.md` の層の分け方に合わせて移した。
+- FAQ の削除で評価を消す処理は、`app/services/faq_service.py` の `delete_faq` にある（保存の層どうしを直接つながないため）。最初はルーター（`app/routers/faqs.py` の `delete_faq`）に書いたが、サービス層への分離で移した。
 - 割合の丸めは、最初 `round()` を使っていた。`round()` は 0.125 を 0.12 にする（偶数への丸め）ので、Spec の「四捨五入」と食い違う。レビューで指摘され、`Decimal` の `ROUND_HALF_UP` に直した。
 
 ## 再開の手順

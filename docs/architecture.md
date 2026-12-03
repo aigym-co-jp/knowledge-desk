@@ -7,6 +7,9 @@ app/
   errors.py        エラーの応答の形をそろえる例外ハンドラー
   store.py         FAQ の保存場所（メモリ上）
   feedback_store.py  FAQ への評価の保存場所（メモリ上）
+  services/
+    faq_service.py       FAQ の処理（絞り込み、ページの切り出し、削除に伴う後始末、カテゴリの集計）
+    feedback_service.py  評価の処理（投稿できるかの判定、集計）
   routers/
     faqs.py        FAQ のエンドポイント
     feedback.py    FAQ への評価の投稿と集計のエンドポイント
@@ -34,6 +37,7 @@ tests/
   test_input_rules.py  入力の決まり（文字数、カテゴリ）のテスト
   test_feedback.py  FAQ への評価のテスト
   test_list_paging.py  一覧の絞り込みとページ送りのテスト
+  test_behavior_guard.py  構造を変える前に足した、組み合わせの振る舞いのテスト
 ```
 
 ## データの持ち方
@@ -45,6 +49,6 @@ tests/
 
 ## 処理の流れ
 
-リクエスト → `app/routers/` の関数 → `app/store.py`、`app/feedback_store.py` → レスポンス
+リクエスト → `app/routers/`（HTTP の入出力）→ `app/services/`（データの処理）→ `app/store.py`、`app/feedback_store.py`（保存）→ レスポンス
 
 エラーのときは、`app/errors.py` の例外ハンドラーが、応答の本文を共通の形にそろえる。
