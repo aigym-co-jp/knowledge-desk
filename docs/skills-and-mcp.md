@@ -13,6 +13,7 @@
 | Skill | すること | 呼び方 |
 |---|---|---|
 | `release-notes` | 前回以降のコミットから、決まった書式のリリースノートを作り、`docs/release-notes.md` に追記する | Claude Code は `/release-notes`、Codex は `$release-notes`。どちらも「リリースノートを書いて」と頼めば自分で選ぶ |
+| `doc-sync-check` | コードと文書（`docs/`、`README.md`、進行中の Spec）の食い違いを調べて、一覧にして報告する。コードは変更しない | Claude Code は `/doc-sync-check`、Codex は `$doc-sync-check`。「文書が古くなっていないか確かめて」でもよい |
 
 ### 置き場所
 

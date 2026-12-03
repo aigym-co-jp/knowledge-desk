@@ -39,6 +39,7 @@
 - コードは読みやすく、保守しやすく書く。
 - コミットの前に、差分の要約（変えたファイルと、ファイルごとの目的）を報告する。人が確かめてからコミットする。
 - コミットメッセージは `<種類>: <要約>` の書式で書く（種類の一覧は `docs/git-workflow.md`）。
+- 機能を足し終えたら、Skill `doc-sync-check` で、コードと文書の食い違いを確かめる。
 - Skill は `.claude/skills/` を編集し、`uv run python scripts/sync_skills.py` で `.agents/skills/` へコピーする。
 - 要望や不具合報告の内容は、MCP サーバー `tickets`（`list_tickets`、`get_ticket`）で確かめる。
 
