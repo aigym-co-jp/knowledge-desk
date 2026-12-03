@@ -19,3 +19,4 @@
 | `agents/subagent.template.md` | 第13講 | `.claude/agents/<名前>.md` にコピーして、役割・使えるツール・返す書式を書く |
 | `tool-roles.template.md` | 第15講 | `docs/tool-roles.md` にコピーして、2通りの分担の結果と使い分けの表を書く |
 | `harness-analysis.template.md` | 第16講 | `docs/harness-analysis/<名前>.md` にコピーして、公開ハーネスを5つの観点で表にまとめる |
+| `PRD.template.md` | 第18講 | `docs/prd/<機能名>.md` にコピーして、短い PRD を書く |
