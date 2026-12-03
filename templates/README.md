@@ -22,3 +22,5 @@
 | `PRD.template.md` | 第18講 | `docs/prd/<機能名>.md` にコピーして、短い PRD を書く |
 | `ci.workflow.template.yml` | 第20講 | `.github/workflows/ci.yml` にコピーして、CI で `verify.sh` を実行する |
 | `failure-log.template.md` | 第25講 | `docs/failure-log.md` にコピーして、失敗を原因別に記録する |
+| `adoption-checklist.md` | 第26講 | 自分のリポジトリを、指示・計画・権限・検証・引き継ぎ・レビューの6区分で点検する |
+| `adoption-plan.template.md` | 第26講 | 最初に入れる部品3つと、入れる順番、完了基準を書く |

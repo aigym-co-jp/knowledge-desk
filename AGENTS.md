@@ -25,6 +25,7 @@
 | Claude Code と Codex の使い分け | `docs/tool-roles.md` |
 | 取り入れた設計と、その理由 | `docs/decisions/` |
 | エージェントを分けるかどうかの基準と、サブエージェント | `docs/multi-agent.md` |
+| 公式の文書の場所（仕様が変わったときの確認先） | `docs/primary-resources.md` |
 | これまでの失敗と、直した部品 | `docs/failure-log.md` |
 | うまくいかないときの切り分けと、範囲を書いた依頼の型 | `docs/troubleshooting.md` |
 | Hook の一覧と、動かないときの確認 | `docs/hooks.md` |
