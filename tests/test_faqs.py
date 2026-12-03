@@ -23,7 +23,7 @@ def test_get_faq_not_found(client: TestClient) -> None:
     response = client.get("/faqs/999")
 
     assert response.status_code == 404
-    assert response.json()["detail"] == "FAQ が見つかりません"
+    assert response.json()["error"]["message"] == "FAQ が見つかりません"
 
 
 def test_create_faq(client: TestClient) -> None:
