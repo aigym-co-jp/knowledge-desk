@@ -7,6 +7,7 @@
 | イベント | 対象 | スクリプト | すること |
 |---|---|---|---|
 | PreToolUse | Bash | `.claude/hooks/block_dangerous_commands.py` | `rm -rf`、`git push --force`、`git reset --hard`、`git clean -f` を実行の前に止める |
+| PreToolUse | Bash | `.claude/hooks/check_commit_message.py` | `git commit -m` の1行目が `<種類>: <要約>` の書式でなければ止める |
 | PostToolUse | Edit、Write | `.claude/hooks/format_after_edit.py` | 編集された `.py` ファイルに `ruff format` をかける |
 | Stop | — | `.claude/hooks/verify_before_stop.py` | コードに未コミットの変更があれば `scripts/verify.sh` を実行し、失敗したら終わらせない（詳しくは `docs/verification.md`） |
 
