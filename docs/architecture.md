@@ -28,6 +28,7 @@ tests/
   test_input_validation.py  入力の不備に対する応答のテスト
   test_categories.py  カテゴリの一覧のテスト
   test_errors.py   エラーの応答の形のテスト
+  test_input_rules.py  入力の決まり（文字数、カテゴリ）のテスト
 ```
 
 ## データの持ち方
