@@ -4,8 +4,10 @@
 見つからないときは、例外を投げずに None か False を返す。
 """
 
+from collections import Counter
+
 from app.feedback_store import feedback_store
-from app.models import Category, Faq, FaqCreate, FaqUpdate
+from app.models import Category, CategoryCount, Faq, FaqCreate, FaqUpdate
 from app.store import store
 
 DEFAULT_PER_PAGE = 20
@@ -66,3 +68,9 @@ def delete_faq(faq_id: int) -> bool:
 
 def set_published(faq_id: int, is_published: bool) -> Faq | None:
     return store.set_published(faq_id, is_published)
+
+
+def count_by_category() -> list[CategoryCount]:
+    """公開中の FAQ について、カテゴリの名前と件数を、名前の順に返す。"""
+    counts = Counter(faq.category for faq in store.all() if faq.is_published)
+    return [CategoryCount(name=name, count=counts[name]) for name in sorted(counts)]
