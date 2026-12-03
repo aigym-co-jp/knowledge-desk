@@ -7,3 +7,5 @@
 | `Spec.template.md` | 第4講〜 | `specs/<機能名>/Spec.md` にコピーして埋める |
 | `Plan.template.md` | 第4講〜 | `specs/<機能名>/Plan.md` にコピーして埋める |
 | `PROGRESS.template.md` | 第5講〜 | リポジトリ直下の `PROGRESS.md` にコピーして、作業の途中経過を書く |
+| `claude-settings.sample.json` | 第6講 | `.claude/settings.json` を書くときの形の見本（allow / ask / deny と既定のモード） |
+| `codex-config.sample.toml` | 第6講 | `.codex/config.toml` を書くときの見本（承認とサンドボックス） |
