@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+
+# 秘密情報（コミットしない）
+.env
+secrets/
+
+# 個人用の設定（コミットしない）
+.claude/settings.local.json
+CLAUDE.local.md
+
+# エディタ・OS
+.vscode/
+.idea/
+.DS_Store

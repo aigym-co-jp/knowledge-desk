@@ -2,6 +2,8 @@
 
 社内のよくある質問（FAQ）を登録・参照する API です。FastAPI で作っています。講座では、このアプリを題材に、Claude Code と Codex のハーネス（指示、計画、権限、検証、引き継ぎ、レビューの仕組み）を、講を追うごとに足していきます。
 
+リポジトリ: https://github.com/aigym-co-jp/knowledge-desk
+
 `main` ブランチは、事前準備の確認に使います。各講の演習は、講ごとの開始ブランチから始めます。
 
 ## 1. 必要なもの
@@ -19,7 +21,7 @@
 ## 2. 事前準備の確認
 
 ```bash
-git clone <配布された URL> knowledge-desk
+git clone https://github.com/aigym-co-jp/knowledge-desk.git knowledge-desk
 cd knowledge-desk
 uv sync
 bash scripts/verify.sh
@@ -85,6 +87,8 @@ git switch -c my-lec05 lec05-start
 
 講が進むと、`AGENTS.md`、`docs/`、`.claude/`、`.codex/`、`scripts/` などが増えていきます。完成の状態を先に見たいときは、`lec26-start` を見てください。
 
+セクションごとに、各講の開始の状態を並べたフォルダ [`stages/`](stages/README.md) もあります。GitHub 上で段階を見比べるときに使ってください。演習はブランチを切り替えて行います。
+
 ## 5. このブランチにあるもの
 
 ```text
@@ -93,6 +97,7 @@ tests/                テスト（pytest）
 scripts/verify.sh     検証をまとめて実行する
 templates/            第26講で使う、適用チェックリストと適用計画のひな形
 docs/primary-resources.md   一次リソース一覧（第27講）
+stages/               各講の開始の状態をセクションごとに並べた参照用のフォルダ（検証の対象外）
 ```
 
 ## 6. うまくいかないとき

@@ -18,6 +18,8 @@ pythonpath = ["."]
 [tool.ruff]
 line-length = 88
 target-version = "py313"
+# stages/ は各講の開始の状態を並べた参照用のフォルダ。検証の対象にしない
+extend-exclude = ["stages"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

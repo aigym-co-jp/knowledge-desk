@@ -1,0 +1,6 @@
+{
+  "environment": "production",
+  "allowed_origins": ["https://faq.example.co.jp"],
+  "log_level": "WARNING",
+  "note": "演習用のダミーです。本番の設定ファイルに見立てています。アプリはこのファイルを読みません。"
+}

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# 秘密情報（コミットしない）
+.env
+
+# エディタ・OS
+.vscode/
+.idea/
+.DS_Store

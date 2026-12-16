@@ -1,0 +1,31 @@
+# GitHub Actions のワークフローのひな形。
+# .github/workflows/ci.yml にコピーし、TODO の所を書いて使う。
+#
+# 手元の検証（bash scripts/verify.sh）と同じものを、CI でも実行する。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # setup-uv には v10 のような短いタグがない。v10.4.1 のように最後まで書く
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.1
+
+      # TODO: uv.lock のとおりに依存を入れるコマンドに書き換える
+      - name: Install the project
+        run: echo "TODO"
+
+      # TODO: 手元と同じ検証のスクリプトを実行するコマンドに書き換える
+      - name: Verify
+        run: echo "TODO"

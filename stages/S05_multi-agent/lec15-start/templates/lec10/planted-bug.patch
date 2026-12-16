@@ -1,0 +1,38 @@
+diff --git a/app/routers/faqs.py b/app/routers/faqs.py
+index 0094c3c..f88bca9 100644
+--- a/app/routers/faqs.py
++++ b/app/routers/faqs.py
+@@ -21,7 +21,7 @@ def list_faqs(include_unpublished: bool = False) -> list[Faq]:
+ def get_faq(faq_id: int) -> Faq:
+     """ID を指定して FAQ を1件返す。非公開のものは返さない。"""
+     faq = store.get(faq_id)
+-    if faq is None or not faq.is_published:
++    if faq is None:
+         raise HTTPException(status_code=404, detail="FAQ が見つかりません")
+     return faq
+ 
+diff --git a/app/store.py b/app/store.py
+index 75bb96f..59216cc 100644
+--- a/app/store.py
++++ b/app/store.py
+@@ -5,6 +5,7 @@
+ """
+ 
+ import json
++import os
+ from pathlib import Path
+ 
+ from app.models import Faq, FaqCreate
+@@ -22,10 +23,10 @@ class FaqStore:
+         raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+         self._faqs = {item["id"]: Faq(**item) for item in raw}
+ 
+-    def all(self) -> list[Faq]:
++    def all(self)->list[Faq]:
+         return list(self._faqs.values())
+ 
+-    def get(self, faq_id: int) -> Faq | None:
++    def get(self, faq_id: int) -> Faq:
+         return self._faqs.get(faq_id)
+ 
+     def add(self, data: FaqCreate) -> Faq:

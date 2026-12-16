@@ -1,0 +1,2 @@
+# 改行コードを LF にそろえる（Windows の Git Bash でシェルスクリプトが動くようにするため）
+* text=auto eol=lf

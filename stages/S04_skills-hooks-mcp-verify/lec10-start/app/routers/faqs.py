@@ -1,0 +1,41 @@
+"""FAQ のエンドポイント。"""
+
+from fastapi import APIRouter, HTTPException
+
+from app.models import Faq, FaqCreate, FaqPublishUpdate
+from app.store import store
+
+router = APIRouter(prefix="/faqs", tags=["faqs"])
+
+
+@router.get("")
+def list_faqs(include_unpublished: bool = False) -> list[Faq]:
+    """FAQ の一覧を返す。既定では公開中のものだけを返す。"""
+    faqs = store.all()
+    if include_unpublished:
+        return faqs
+    return [faq for faq in faqs if faq.is_published]
+
+
+@router.get("/{faq_id}")
+def get_faq(faq_id: int) -> Faq:
+    """ID を指定して FAQ を1件返す。非公開のものは返さない。"""
+    faq = store.get(faq_id)
+    if faq is None or not faq.is_published:
+        raise HTTPException(status_code=404, detail="FAQ が見つかりません")
+    return faq
+
+
+@router.post("", status_code=201)
+def create_faq(data: FaqCreate) -> Faq:
+    """FAQ を登録する。"""
+    return store.add(data)
+
+
+@router.patch("/{faq_id}/publish")
+def update_faq_publish(faq_id: int, data: FaqPublishUpdate) -> Faq:
+    """FAQ の公開・非公開を切り替える。"""
+    faq = store.set_published(faq_id, data.is_published)
+    if faq is None:
+        raise HTTPException(status_code=404, detail="FAQ が見つかりません")
+    return faq

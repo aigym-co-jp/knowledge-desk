@@ -1,0 +1,22 @@
+# Codex のプロジェクト設定。
+# このファイルは、プロジェクトを信頼（trust）したときだけ読み込まれる。
+
+# 承認: サンドボックスの中は自分で進め、境界を越えるときに聞く
+approval_policy = "on-request"
+
+# サンドボックス: 作業フォルダの中だけ書き込める
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+# コマンドからのネットワーク利用は止めておく
+network_access = false
+
+# サンドボックスの中からは、uv の既定のキャッシュ（ホームの下）に届かないことがある。
+# キャッシュを作業フォルダの中に置いて、uv run が動くようにする。
+[shell_environment_policy]
+set = { UV_CACHE_DIR = ".uv-cache" }
+
+# チケット参照の MCP サーバー（list_tickets / get_ticket）
+[mcp_servers.tickets]
+command = "uv"
+args = ["run", "python", "mcp_server/ticket_server.py"]
